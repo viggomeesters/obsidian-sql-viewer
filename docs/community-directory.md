@@ -7,7 +7,6 @@ SQL Viewer is prepared as a minimal read-only SQLite inspection plugin.
 - Repository: `https://github.com/viggomeesters/obsidian-sql-viewer`
 - Plugin id: `sql-viewer`
 - Display name: `SQL Viewer`
-- Version: `0.1.0`
 - Supported extensions: `.sqlite`, `.sqlite3`, `.db`
 
 ## Positioning
