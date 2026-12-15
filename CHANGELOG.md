@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.5] - 2026-12-15
 
 - The fills behind the object type badges, the query status and the warnings come from the theme (Obsidian's accent and `--color-*-rgb` variables), so they follow the theme and light/dark mode.
 
