@@ -197,17 +197,17 @@
 }
 
 .sql-viewer__object-type.is-table {
-  background: rgba(31, 111, 235, 0.12);
+  background: hsla(var(--color-accent-hsl), 0.12);
   color: var(--text-accent);
 }
 
 .sql-viewer__object-type.is-view {
-  background: rgba(14, 135, 92, 0.12);
+  background: rgba(var(--color-green-rgb), 0.12);
   color: var(--color-green);
 }
 
 .sql-viewer__object-type.is-index {
-  background: rgba(214, 129, 0, 0.14);
+  background: rgba(var(--color-orange-rgb), 0.14);
   color: var(--color-orange);
 }
 
@@ -290,12 +290,12 @@
 }
 
 .sql-viewer__query-status.is-ok {
-  background: rgba(14, 135, 92, 0.12);
+  background: rgba(var(--color-green-rgb), 0.12);
 }
 
 .sql-viewer__query-status.is-blocked,
 .sql-viewer__warnings {
-  background: rgba(196, 61, 56, 0.1);
+  background: rgba(var(--color-red-rgb), 0.1);
 }
 
 .sql-viewer__query-message,
