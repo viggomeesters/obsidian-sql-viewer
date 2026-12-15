@@ -17,6 +17,8 @@ git config core.hooksPath .githooks
 
 After publishing a release, `./scripts/check.sh --release` (needs `gh`) verifies it: tag without `v`, not a draft, the assets and the manifest version.
 
+Before a community submission, also run `npm run community:check`.
+
 For manual testing, copy the built runtime files into `.obsidian/plugins/sql-viewer/` in a test vault, reload the app, and open `.sqlite`, `.sqlite3`, and `.db` files.
 
 ## Pull requests
