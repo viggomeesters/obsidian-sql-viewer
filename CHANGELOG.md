@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The fills behind the object type badges, the query status and the warnings come from the theme (Obsidian's accent and `--color-*-rgb` variables), so they follow the theme and light/dark mode.
+
 ## 0.1.4 - 2026-11-16
 
 - Adapt compact layouts to viewer pane width while retaining the existing viewport fallback.
