@@ -4,6 +4,7 @@ const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
 const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const main = fs.readFileSync("src/main.ts", "utf8");
 const sqlite = fs.readFileSync("src/sqlite.ts", "utf8");
+const embedWasm = fs.readFileSync("scripts/embed-wasm.mjs", "utf8");
 const styles = fs.readFileSync("styles.css", "utf8");
 const versions = JSON.parse(fs.readFileSync("versions.json", "utf8"));
 const bundle = fs.readFileSync("main.js", "utf8");
@@ -22,7 +23,7 @@ const assertions = [
   [main.includes("this.app.vault.readBinary(file)"), "vault binary reader is used"],
   [sqlite.includes('"sqlite-wal"') && sqlite.includes('"sqlite-shm"') && sqlite.includes('"db-wal"') && sqlite.includes('"db-shm"'), "SQLite sidecar extensions are registered"],
   [sqlite.includes("getSqliteSidecarInfo"), "SQLite sidecar base-path helper exists"],
-  [sqlite.includes("sql-wasm.wasm"), "sql.js WASM dependency is bundled"],
+  [sqlite.includes("./generated/sql-wasm") && embedWasm.includes("sql.js/dist/sql-wasm.wasm"), "sql.js WASM dependency is bundled"],
   [sqlite.includes("PRAGMA query_only = ON"), "SQLite query_only guard is enabled"],
   [sqlite.includes("Only SELECT and WITH queries are allowed"), "query allowlist message exists"],
   [sqlite.includes("QUERY_ROW_LIMIT = 200"), "query row cap exists"],

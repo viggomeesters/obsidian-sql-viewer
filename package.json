@@ -14,8 +14,9 @@
   "homepage": "https://github.com/viggomeesters/obsidian-sql-viewer#readme",
   "type": "module",
   "scripts": {
-    "build": "node esbuild.config.mjs production",
-    "dev": "node esbuild.config.mjs",
+    "build": "node scripts/embed-wasm.mjs && tsc --noEmit && node scripts/build.mjs",
+    "dev": "node scripts/embed-wasm.mjs && node scripts/build.mjs --dev",
+    "postinstall": "node scripts/embed-wasm.mjs",
     "test": "node scripts/sqlite-test.mjs && node scripts/smoke-test.mjs",
     "community:check": "node scripts/community-check.mjs",
     "lint": "eslint ."

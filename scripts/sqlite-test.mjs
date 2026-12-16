@@ -13,10 +13,9 @@ await esbuild.build({
   bundle: true,
   entryPoints: ["src/sqlite.ts"],
   format: "esm",
-  loader: { ".wasm": "binary" },
   outfile: ".tmp-sqlite-test.mjs",
   platform: "browser",
-  target: "es2022",
+  target: "es2020",
 });
 
 const {
