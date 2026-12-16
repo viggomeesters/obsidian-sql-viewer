@@ -1,5 +1,5 @@
 import initSqlJs, { type Database, type SqlJsStatic, type SqlValue } from "sql.js";
-import wasmBinary from "sql.js/dist/sql-wasm.wasm";
+import sqlWasmBase64 from "./generated/sql-wasm";
 
 export const SQL_DATABASE_EXTENSIONS = ["sqlite", "sqlite3", "db"] as const;
 export const SQL_SIDECAR_EXTENSIONS = ["sqlite-wal", "sqlite-shm", "db-wal", "db-shm"] as const;
@@ -86,10 +86,6 @@ const SQLITE_SIDECAR_SUFFIXES: Array<{
 ];
 
 let sqlModulePromise: Promise<SqlJsStatic> | null = null;
-const sqlWasmBinary = wasmBinary.buffer.slice(
-  wasmBinary.byteOffset,
-  wasmBinary.byteOffset + wasmBinary.byteLength,
-) as ArrayBuffer;
 
 export async function inspectSqliteDatabase(data: ArrayBuffer): Promise<SqliteInspection> {
   assertSqliteHeader(data);
@@ -193,8 +189,15 @@ async function withDatabase<T>(data: ArrayBuffer, callback: (db: Database) => T)
   }
 }
 
+function decodeSqlWasm(): ArrayBuffer {
+  const text = atob(sqlWasmBase64);
+  const bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
+  return bytes.buffer;
+}
+
 function getSqlModule(): Promise<SqlJsStatic> {
-  sqlModulePromise ??= initSqlJs({ wasmBinary: sqlWasmBinary });
+  sqlModulePromise ??= initSqlJs({ wasmBinary: decodeSqlWasm() });
   return sqlModulePromise;
 }
 
